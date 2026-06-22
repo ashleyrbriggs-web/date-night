@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Date Night Planner</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { color: #333; text-align: center; }
+        .info { background: #e8f4fd; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold; }
+        label { display: block; margin-top: 15px; font-weight: 600; font-size: 0.9em; }
+        select, input[type="text"] { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .other-input { display: none; margin-top: 5px; }
+        button { width: 100%; padding: 12px; margin-top: 25px; background-color: #ff6b6b; color: white; border: none; border-radius: 6px; font-size: 1em; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #ff4757; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Date Night: June 26</h2>
+    <div class="info">Time: 5:30 PM - 9:00 PM</div>
+
+    <script>
+        function toggleOther(id) {
+            const select = document.getElementById(id);
+            const input = document.getElementById(id + '_other');
+            input.style.display = select.value === 'Other' ? 'block' : 'none';
+        }
+    </script>
+
+    <label>Appetizer:</label>
+    <select id="appetizer" onchange="toggleOther('appetizer')">
+        <option value="Chips & Queso">Chips & Queso</option>
+        <option value="Spinach Dip">Spinach Dip</option>
+        <option value="Boudin">Boudin</option>
+        <option value="Other">Other...</option>
+    </select>
+    <input type="text" id="appetizer_other" class="other-input" placeholder="Type custom appetizer">
+
+    <label>Entree:</label>
+    <select id="entree" onchange="toggleOther('entree')">
+        <option value="Steakhouse">Steakhouse</option>
+        <option value="Olive Garden">Olive Garden</option>
+        <option value="The Library on Fern">The Library on Fern</option>
+        <option value="Fat Calf Brasserie">Fat Calf Brasserie</option>
+        <option value="Other">Other...</option>
+    </select>
+    <input type="text" id="entree_other" class="other-input" placeholder="Type custom entree">
+
+    <label>Dessert or Coffee:</label>
+    <select id="dessert" onchange="toggleOther('dessert')">
+        <option value="Ice Cream">Ice Cream</option>
+        <option value="Chocolate Cake">Chocolate Cake</option>
+        <option value="Cheesecake">Cheesecake</option>
+        <option value="Starbucks Decaf Coffee">Starbucks Decaf Coffee</option>
+        <option value="Other">Other...</option>
+    </select>
+    <input type="text" id="dessert_other" class="other-input" placeholder="Type custom dessert">
+
+    <button onclick="submitPlan()">Send My Selections</button>
+</div>
+
+<script>
+    function submitPlan() {
+        const getVal = (id) => {
+            const select = document.getElementById(id);
+            const other = document.getElementById(id + '_other');
+            return select.value === 'Other' ? other.value : select.value;
+        };
+
+        const msg = `Date Night Plan (June 26, 5:30-9:00 PM):\n\nAppetizer: ${getVal('appetizer')}\nEntree: ${getVal('entree')}\nDessert: ${getVal('dessert')}`;
+        window.location.href = `mailto:?subject=Our Date Night Plan&body=${encodeURIComponent(msg)}`;
+    }
+</script>
+
+</body>
+</html>
